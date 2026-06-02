@@ -1,0 +1,116 @@
+/* --- Reset & Core Layout --- */
+* {
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #f0f2f5; /* Light grey background to make the calculator pop */
+}
+
+/* --- Calculator Container --- */
+.calculator-container {
+    width: 340px;
+    background-color: #1a1a1a; /* Dark sleek body */
+    border-radius: 20px;
+    padding: 20px;
+    box-shadow: 0px 10px 30px rgba(0, 0, 0, 0.3);
+}
+
+/* --- Screen Display Area --- */
+.calculator-screen {
+    background-color: #252525;
+    border-radius: 12px;
+    padding: 15px;
+    margin-bottom: 20px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    align-items: flex-end;
+    word-wrap: break-word;
+    word-break: break-all;
+    min-height: 100px;
+}
+
+.previous-operand {
+    color: rgba(255, 255, 255, 0.5); /* Fainter text for math history */
+    font-size: 1.1rem;
+}
+
+.current-operand {
+    color: #ffffff;
+    font-size: 2.4rem;
+    font-weight: 500;
+    margin-top: 5px;
+}
+
+/* --- Grid Layout for Keys --- */
+.calculator-keys {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 equal columns */
+    gap: 12px; /* Uniform spacing between buttons */
+}
+
+/* --- Base Button Styling --- */
+.key {
+    cursor: pointer;
+    font-size: 1.4rem;
+    font-weight: 500;
+    border: none;
+    outline: none;
+    border-radius: 50%; /* Makes all standard buttons circular */
+    aspect-ratio: 1; /* Keeps width and height strictly identical */
+    background-color: #333333; /* Default dark grey for digits */
+    color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    transition: background-color 0.1s ease, transform 0.05s ease;
+}
+
+/* Hover & Active effects for all buttons */
+.key:hover {
+    background-color: #444444;
+}
+
+.key:active {
+    transform: scale(0.93); /* Tactile "press" animation */
+}
+
+/* --- Color Coding Categories --- */
+
+/* Top Row Utilities (AC, DEL, ±, %) */
+.clear, .delete, .utility {
+    background-color: #a5a5a5;
+    color: #000000;
+}
+
+.clear:hover, .delete:hover, .utility:hover {
+    background-color: #d4d4d4;
+}
+
+/* Mathematical Operator Buttons (+, -, ×, ÷) */
+.operator {
+    background-color: #ff9f0a; /* Modern orange */
+    color: #ffffff;
+}
+
+.operator:hover {
+    background-color: #cc7f08;
+}
+
+/* Equals Button */
+.equals {
+    background-color: #2ec4b6; /* Distinct bright teal to stand out */
+    color: #ffffff;
+}
+
+.equals:hover {
+    background-color: #249c91;
+}
